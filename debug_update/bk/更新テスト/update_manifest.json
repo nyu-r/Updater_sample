@@ -1,0 +1,5 @@
+{
+  "latest_version": "1.1.0",
+  "update_source_file": "payload/v1_1_0/app.py",
+  "release_notes": "ver 1.1.0 では ZIP 展開後の配布物レイアウトを模した構成にしました。"
+}

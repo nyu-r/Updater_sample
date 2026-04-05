@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Updater\Updater.csproj" ReferenceOutputAssembly="false" />
+    <Content Include="..\..\sample-server\**\*">
+      <Link>sample-server\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="CopyUpdaterExe" AfterTargets="Build">
+    <PropertyGroup>
+      <UpdaterOutputDir>$(MSBuildProjectDirectory)\..\Updater\bin\$(Configuration)\$(TargetFramework)\</UpdaterOutputDir>
+    </PropertyGroup>
+    <Copy
+      SourceFiles="$(UpdaterOutputDir)Updater.exe"
+      DestinationFolder="$(TargetDir)"
+      SkipUnchangedFiles="true"
+      Condition="Exists('$(UpdaterOutputDir)Updater.exe')" />
+  </Target>
+</Project>

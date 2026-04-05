@@ -1,0 +1,4 @@
+Version 1.1.0
+
+- Updated sample version file
+- This folder represents the server-side package
